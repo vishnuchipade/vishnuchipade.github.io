@@ -1,9 +1,9 @@
 [
   {
-    "category": "conference",
-    "authors": "Rahul Kumar, Xingjian Xue, Vishnu S. Chipade, Sze Zheng Yong",
+    "category": "journal",
+    "authors": "Xingjian Xue, Rahul Kumar, Xingjian Xue, Vishnu S. Chipade, Sze Zheng Yong",
     "title": "THAMP-3D+: Augmented Tangent Graph-Based Motion Planning for Tethered Robots on Sloped Terrains",
-    "journal": "(under review)",
+    "journal": "(under preparation)",
     "pdf_link": "",
     "abstract": "",
     "citation": ""
@@ -12,8 +12,17 @@
     "category": "journal",
     "authors": "Vishnu S. Chipade, Rahul Kumar, Sze Zheng Yong",
     "title": "Winding-Constrained Motion Planning for Tethered Robot using Hybrid A*: Admissibility and Performance Analysis",
-    "journal": "(under review)",
+    "journal": "(manuscript in final preparation)",
     "pdf_link": "",
+    "abstract": "",
+    "citation": ""
+  },
+  {
+    "category": "conference",
+    "authors": "Vishnu S. Chipade, Ilia Loginov, Aravindaraja Puthiyavinayagam",
+    "title": "Aurora: Automated ROS2 Integration and Reliability Assessment Testbed for PX4-based UAVs",
+    "journal": "2025 25th International Conference on Control, Automation and Systems (ICCAS), Incheon, South Korea, 2025",
+    "pdf_link": "./assets/publication/conference/ICCAS2025_Aurora.pdf",
     "abstract": "",
     "citation": ""
   },
@@ -48,8 +57,8 @@
     "category": "journal",
     "authors": "Vishnu S. Chipade, Dimitra Panagou",
     "title": "IDCAIS: Inter-Defender Collision-Aware Interception Strategy against Multiple Attackers",
-    "journal": "(under review)",
-    "pdf_link": "https://arxiv.org/abs/2112.12098",
+    "journal": "IEEE Transactions on Control of Network Systems PP(99):1-12, Dec 2025",
+    "pdf_link": "./assets/publication/journal/TCNS_2025_IDCAIS.pdf",
     "abstract": "",
     "citation": ""
   },
