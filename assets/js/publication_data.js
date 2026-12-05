@@ -3,82 +3,113 @@
     console.log("Page loaded successfully.");
 
     // Function to populate the list based on the selected category
+  
     function populateList(category, data) {
-      //const filteredData = data.filter(item => item.category.toLowerCase() === category.toLowerCase()); // Filter items by category
 
-      const filteredData = category.toLowerCase() === 'all' ? data : data.filter(item => item.category.toLowerCase() === category.toLowerCase());
+      // Filter publications by category
+      const filteredData = category.toLowerCase() === 'all'
+        ? data
+        : data.filter(item =>
+            item.category.toLowerCase() === category.toLowerCase()
+          );
 
-
-      const publicationList = document.querySelector('.custom-counter'); // Get the publication list container
+      const publicationList = document.querySelector('.custom-counter');
 
       if (!publicationList) {
         console.error("Publication list container not found.");
         return;
       }
 
-      //console.log("Filtered Data:", filteredData); // Check the filtered data
+      const myName = "Vishnu S. Chipade";
 
-      const myName = "Vishnu S. Chipade"; // Exact match to underline
-
-      // Clear the existing list
+      // Clear existing publications
       publicationList.innerHTML = '';
 
-      // Check if any data exists for the category
       if (filteredData.length === 0) {
         const noDataMessage = document.createElement('li');
-        noDataMessage.textContent = `No publications found for the ${category} category.`;
+        noDataMessage.textContent =
+          `No publications found for the ${category} category.`;
+
         publicationList.appendChild(noDataMessage);
         return;
       }
 
-      // Loop through filtered data and create list items
       filteredData.forEach((item, index) => {
-        const li = document.createElement('li');
-        li.classList.add('publication-item', 'active'); // Add 'active' class to make it visible
-        li.setAttribute('data-category', item.category);
-        li.setAttribute('data-number',  filteredData.length - index);  // Set the counter number
 
-        // Create the HTML content for each item
+        const li = document.createElement('li');
+
+        li.classList.add('publication-item', 'active');
+
+        li.setAttribute('data-category', item.category);
+        li.setAttribute('data-number', filteredData.length - index);
+
+        // Determine publication venue
+        let venue = '';
+
+        if (item.category.toLowerCase() === 'journal') {
+          venue = item.journal || '';
+        }
+        else if (item.category.toLowerCase() === 'conference') {
+          venue = item.conference || '';
+        }
+        else if (item.category.toLowerCase() === 'patent'){
+          venue = item.journal || '';
+        }
+
+        // Create publication HTML
         li.innerHTML = `
           <div class="publication-content">
+
             <div class="publication-meta">
-              <span class="publication-authors">${item.authors.replace(myName, `<b><u>${myName}</u></b>`)}</span>
-              <span class="publication-title">${item.title}</span>
-              <span class="publication-journal">${item.journal}</span>
+
+              <span class="publication-authors">
+                ${item.authors.replace(
+                  myName,
+                  `<b><u>${myName}</u></b>`
+                )}
+              </span>
+
+              <span class="publication-title">
+                ${item.title}
+              </span>
+
+              <span class="publication-journal">
+                ${venue || ''}
+                ${item.location ? ', ' + item.location : ''}
+                ${item.year ? ', ' + item.year: ''}                  
+              </span>
             </div>
-            <div class="publication-action-container">              
-              <a href="${item.pdf_link}" target="_blank">
-                   <div class="publication-action">
-                    <i class="fas fa-file" style="font-size: 12px; margin-right: 2px;"></i>
-                    <i class="fas fa-paperclip" style="font-size: 10px;"></i>
-                    &nbsp;PDF
-                  </div>
+
+            <div class="publication-action-container">
+              <a href="${item.pdf_link}" target="_blank" rel="noopener noreferrer">
+                <div class="publication-action">
+                  <i class="fas fa-file"
+                     style="font-size: 12px; margin-right: 2px;"></i>
+                  <i class="fas fa-paperclip"
+                     style="font-size: 10px;"></i>
+                  &nbsp;PDF
+                </div>
               </a>
             </div>
+
           </div>
         `;
 
-        publicationList.appendChild(li);  // Append the created list item to the publication list
+        publicationList.appendChild(li);
       });
 
-      //reverse the numbering of the publications 
-      const ol = document.querySelector('.custom-counter');
-      const items = Array.from(ol.getElementsByTagName('li'));
-      
-      // Filter only active items (those with class 'active')
-      const activeItems = items.filter(item => item.classList.contains('active'));
+      // Reverse publication numbering
+      const activeItems = Array.from(
+        publicationList.querySelectorAll('li.active')
+      );
 
-      //Reverse the numbering of the publication items
-      // Select all ordered lists with the class "custom-counter"
-      // const listItems = document.querySelectorAll('.custom-counter li');
       const totalItems = activeItems.length;
 
-      // Loop through each <li> and set the reverse number
       activeItems.forEach((li, index) => {
-          li.setAttribute('data-number', totalItems - index); // Set reverse numbering
-          //console.log("Reversed pub item num");
+        li.setAttribute('data-number', totalItems - index);
       });
     }
+
 
     //<div class="publication-action" data-abstract="${item.abstract}" data-cite="${item.citation}">
     //    Abstract
